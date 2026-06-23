@@ -1,33 +1,16 @@
 const express = require("express");
 const helmet = require("helmet");
-const cors = require("cors");
+const dotenv = require("dotenv");
+
+dotenv.config();
 
 const app = express();
 
-app.disable("x-powered-by");
+app.use(helmet());
 
-app.use(
-    helmet({
-        frameguard: {
-            action: "deny"
-        }
-    })
-);
+const PORT = 5100;
 
-const allowedOrigins = ["http://localhost:3000"];
-
-app.use(
-  cors({
-    origin: allowedOrigins,
-  }),
-);
-
-app.get("/", (req, res) => {
-  res.json({
-    message: "API Gateway Seguro funcionando",
-  });
-});
-
-app.listen(3000, () => {
-  console.log("Servidor corriendo en puerto 3000");
+app.listen(PORT, () => {
+  console.log("Hello World");
+  console.log(`Server running on port ${PORT}`);
 });
